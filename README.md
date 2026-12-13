@@ -103,8 +103,8 @@ java -cp benchmarks/target/benchmarks.jar \
 
 ### Setup
 
-- **Codebase:** `0.1.0-SNAPSHOT` working tree, JMH **1.37**, OpenJDK **21.0.13.1** (Debian build),
-  `-Xms1g -Xmx1g`.
+- **Codebase:** commit `49c1126` (`0.1.0-SNAPSHOT`), JMH **1.37**, OpenJDK **21.0.13.1** (Debian
+  build), `-Xms1g -Xmx1g`.
 - **Host:** WSL2 Debian on an 11th Gen Intel Core i7-11800H, 16 logical CPUs, 7.6 GiB RAM. The host
   was shared and not tuned: no CPU pinning, no fixed frequency, no isolation. Treat absolute times as
   indicative; ratios are more stable than milliseconds.

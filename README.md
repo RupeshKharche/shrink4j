@@ -11,6 +11,10 @@ Gorilla timestamps, Gorilla XOR values, and ALP decimal vectors. Gorilla values 
 cross-checked against reference implementations. JMH benchmarks are in `benchmarks/`; CI passes on
 GitHub Actions.
 
+The next release uses the `io.github.rupeshkharche` Maven group id and Java package. The `v0.1.0`
+source tag predates that rename; nothing was ever published under the old `io.github.rupeshk`
+coordinates.
+
 ## Scope (v0.1)
 
 1. Bit-level writer + reader (foundation).
@@ -41,11 +45,11 @@ Style: **4-space indent**, `.editorconfig`, Spotless `google-java-format` **AOSP
 ## Usage
 
 ```java
-import io.github.rupeshk.shrink4j.DoubleCodec;
-import io.github.rupeshk.shrink4j.LongCodec;
-import io.github.rupeshk.shrink4j.alp.AlpCodec;
-import io.github.rupeshk.shrink4j.gorilla.GorillaTimestampCodec;
-import io.github.rupeshk.shrink4j.gorilla.GorillaValueCodec;
+import io.github.rupeshkharche.shrink4j.DoubleCodec;
+import io.github.rupeshkharche.shrink4j.LongCodec;
+import io.github.rupeshkharche.shrink4j.alp.AlpCodec;
+import io.github.rupeshkharche.shrink4j.gorilla.GorillaTimestampCodec;
+import io.github.rupeshkharche.shrink4j.gorilla.GorillaValueCodec;
 
 // Gorilla XOR-encoded double values.
 DoubleCodec gorilla = new GorillaValueCodec();
@@ -98,7 +102,7 @@ are not part of the library build and do not add runtime dependencies to `shrink
 ./mvnw -B -f benchmarks/pom.xml package
 java -jar benchmarks/target/benchmarks.jar
 java -cp benchmarks/target/benchmarks.jar \
-    io.github.rupeshk.shrink4j.benchmarks.CompressionReport
+    io.github.rupeshkharche.shrink4j.benchmarks.CompressionReport
 ```
 
 ### Setup

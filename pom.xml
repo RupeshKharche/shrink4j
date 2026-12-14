@@ -6,7 +6,7 @@
 
     <groupId>io.github.rupeshk</groupId>
     <artifactId>shrink4j</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
     <packaging>jar</packaging>
 
     <name>shrink4j</name>

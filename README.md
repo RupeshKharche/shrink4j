@@ -6,10 +6,10 @@ consistent API. Lossless means **bit-exact** for every `double`, including NaN p
 
 ## Status
 
-**v0.1.0-SNAPSHOT — pre-alpha.** API is unstable. Implemented and tested: bit I/O, Gorilla
-timestamps, Gorilla XOR values, and ALP decimal vectors. Gorilla values and ALP decoding are
-cross-checked against reference implementations. JMH benchmarks are in `benchmarks/`. Not yet done:
-CI runs.
+**v0.1.0 — alpha.** API is unstable; expect changes before 1.0. Implemented and tested: bit I/O,
+Gorilla timestamps, Gorilla XOR values, and ALP decimal vectors. Gorilla values and ALP decoding are
+cross-checked against reference implementations. JMH benchmarks are in `benchmarks/`; CI passes on
+GitHub Actions.
 
 ## Scope (v0.1)
 

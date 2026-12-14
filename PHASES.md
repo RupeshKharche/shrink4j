@@ -19,23 +19,24 @@ v0.1 milestone map. **You write all implementation code.** I’m a mentor/review
 5. Correctness suite incl. cross-checks vs reference outputs.
 6. JMH on a few realistic datasets + README with honest results incl. where each codec performs poorly.
 
-## Current state (2026-12-13)
+## Current state (2026-12-14)
 
-- **Complete:** M1 bit I/O, M2 Gorilla timestamps, M3 Gorilla values, M4 Gorilla cross-check, M5 ALP encode, M6 ALP decode, M7 ALP cross-validation, M8 JMH benchmarks.
-- **Gate results:** `./mvnw -B clean verify` → **117 tests**, 0 failures, Spotless clean; Javadoc doclint clean.
+- **Released:** `v0.1.0` (tag `v0.1.0`).
+- **Complete:** M0 project setup, M1 bit I/O, M2 Gorilla timestamps, M3 Gorilla values, M4 Gorilla cross-check, M5 ALP encode, M6 ALP decode, M7 ALP cross-validation, M8 JMH benchmarks.
+- **Gate results:** `./mvnw -B clean verify` → **117 tests**, 0 failures, Spotless clean; Javadoc doclint clean; GitHub Actions CI green.
 - **M4 match:** Gorilla value bit segments (first raw value, XOR control/window bits, payloads) are identical to `dgryski/go-tsz` commit `03b7d791f4fe79270d114e1ea6929332dbf028b7` for seven branch-covering vectors. Full streams are not byte-compatible: go-tsz interleaves timestamps and has its own prefix, shrink4j uses the shared header and a values-only stream. Timestamp bytes remain intentionally non-compatible (documented deviations) and are not part of the byte match.
 - **M7 match:** compared with `cwida/ALP` commit `31ca0ed11c93c99d3f5b5c30e01a3e1c3832d3ce` using its scalar encoder/decoder and `analyze_ffor` on 1024-value vectors. Reference round-trips decoded with **zero raw-bit mismatches**. `cents` matches the reference pair `(e=14, f=12)`, exception count, FOR base, width, and all 1024 encoded integers. `constant` and `integers` match metadata but not the pair: the reference prefers larger equivalent pairs on ties. `mixed` differs by one exception because the selected pair changes whether `0.1 + 0.2` is exact. `high` has the same 103 exception positions/raw bits but a different scale and base. A thirds vector makes the reference switch to ALP_RD, which is out of scope, so no ALP-decimal reference output exists there. Byte identity is impossible: different header, bit packing (FastLanes vs MSB-first), 16-bit vs 10-bit exception positions, no partial-vector layout, and ALP_RD fallback.
 - **M8 results:** standalone `benchmarks/` project, JMH **1.37**, OpenJDK 21.0.13.1, 200,000 values/dataset, 3×1 s warmup + 5×1 s measurement, 2 forks, `-Xms1g -Xmx1g`. Compression ratio: ALP 5.51× vs Gorilla 1.17× on `prices`; 2.17× vs 1.83× on `scientific`; Gorilla 1.17× vs ALP 1.05× on `sensor`; Gorilla 1.09× vs ALP 0.86× on `random`; Gorilla timestamps 7.06×. ALP encoding is the weak point at **141–169 ms per 200k values** (exhaustive 190-pair search); Gorilla encodes/decodes at 3.5–5.7 ms. Full setup, caveats, and all results are in `README.md`; the reported full run was not cherry-picked.
 - **Format note:** Gorilla meaningful-length now uses the reference convention (`0` means 64), so the shared header version was bumped to **2**; version 1 streams are rejected. The ALP wire format is frozen at version 2 for v0.1, with fixed golden-byte vectors in `AlpFormatTest`.
-- **Next:** push the initial commit, run CI, then bump to `0.1.0` and tag only after CI is green.
-- **M0 open:** copyright holder confirmed as Rupesh Kharche; scaffolding committed locally; CI has not run.
+- **Next:** post-0.1 work only; no scope expansion inside v0.1.
+- **M0:** closed — copyright holder confirmed as Rupesh Kharche; scaffolding committed and pushed; CI green.
 
 ## Phases
 
 ### M0 — Project setup
 - Maven layout; package `io.github.rupeshk.shrink4j` + `.bitio`/`.gorilla`/`.alp`; CI; **Apache-2.0** `LICENSE`+`NOTICE`; README skeleton; **4-space** style + formatting; wrapper; remove starter.
 - **Gate:** `./mvnw -B clean verify` green; trivial test runs; **no runtime deps**; formatting check; license/readme/CI present.
-- **Current:** scaffolding created + local `BUILD SUCCESS` on **JDK 21** (`javac [debug release 21]`) + `mvn dependency:tree` verified. **Not fully closed until:** **CI actually green on GitHub**. Copyright holder confirmed as **Rupesh Kharche**; scaffolding committed locally. `Main.java` removed; codec tests now exist (see Current state).
+- **Current:** **closed**. `./mvnw -B clean verify` is green on **JDK 21** (`javac [debug release 21]`); `mvn dependency:tree` confirms zero runtime dependencies; copyright holder **Rupesh Kharche**; scaffolding committed and pushed; GitHub Actions CI green; `v0.1.0` tagged. `Main.java` removed; codec tests exist (see Current state).
 
 ### M1 — Bit writer and reader
 - Design hand-rolled bit I/O (no dependency). Define bit order, byte order, padding, EOF/underflow, alignment, capacity growth, `int`/`long` writes, `writeBit(s)`, `readBit(s)`, MSB/LSB order, `flush`, byte output. Round-trip + property tests. Keep API minimal.

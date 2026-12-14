@@ -2,9 +2,9 @@
 
 Instructions for AI agents (and the humans directing them) contributing to shrink4j.
 
-**Read order:** this file (how to work) → `PHASES.md` (what to build, current milestone, and gate) → `README.md` (public status and scope). If a request conflicts with these, stop and ask before proceeding. Do not silently expand scope or skip a milestone gate.
+**Read order:** this file (how to work) → `README.md` (public status and scope) → `docs/` (benchmarks, wire format, compatibility). If a request conflicts with these, stop and ask before proceeding. Do not silently expand scope or skip the verification gate.
 
-This file does not repeat the roadmap. `PHASES.md` is the source of truth for *what* to implement and in *what order*.
+This file does not repeat the roadmap or public scope. `README.md` and `docs/` are the source of truth for what is implemented and what is guaranteed. The active milestone plan is maintained outside the repository; ask the maintainer before starting non-trivial work.
 
 ## Commands
 
@@ -31,7 +31,7 @@ On Windows use `mvnw.cmd`. Do not assume a globally installed Maven or JDK; the 
 
 ## Before you start
 
-- Inspect the current state first: relevant source and tests, `PHASES.md`, and `git status`. Never overwrite, revert, or delete uncommitted work.
+- Inspect the current state first: relevant source, tests, and docs, and `git status`. Never overwrite, revert, or delete uncommitted work.
 - Restate the task and its acceptance criteria in one or two sentences. For anything beyond a trivial edit, write a short plan: files to touch, tests to add, edge cases, and how success will be verified.
 - For new behavior, work test-first: add a failing test that demonstrates the gap, then implement, then refactor.
 - For bug fixes, reproduce the bug with a test before changing code.
@@ -78,7 +78,7 @@ Before reporting completion, all of the following must be true:
 - [ ] `./mvnw spotless:apply` has been run.
 - [ ] `./mvnw -B clean verify` passes, and the result is quoted in the report.
 - [ ] `pom.xml` was not changed without a reason; if it was, `dependency:tree` confirms runtime scope is unchanged.
-- [ ] Public API, Javadoc, README, and wire-format documentation are updated where behavior changed.
+- [ ] Public API, Javadoc, README, and `docs/` are updated where behavior changed.
 - [ ] No `target/`, IDE files, local configuration, secrets, or generated artifacts are staged.
 - [ ] Limitations, trade-offs, and anything not verified are stated explicitly.
 
@@ -120,7 +120,7 @@ Risks / follow-ups:
 
 Do not:
 
-- expand scope or skip a milestone gate because the next task “seems easy”;
+- expand scope or skip a required verification gate because the next task “seems easy”;
 - add a runtime dependency, new build plugin, or speculative abstraction;
 - weaken assertions, delete tests, or mock away the behavior under test;
 - use `==` for floating-point correctness or rely on decimal formatting round-trips;
